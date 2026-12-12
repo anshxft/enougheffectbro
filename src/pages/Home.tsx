@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Component, type ReactNode, useCallback, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -10,11 +10,12 @@ import Contact from '../components/Contact'
 import Experience from '../components/Experience'
 import Header from '../components/Header'
 import HeroHud from '../components/HeroHud'
+import Section from '../components/Section'
 import { ThinkingOrb } from 'thinking-orbs'
+import WorkIndex from '../components/WorkIndex'
 import Loader from '../components/Loader'
 import Services from '../components/Services'
 import Stack from '../components/Stack'
-import Section from '../components/Section'
 import { site, works } from '../content'
 import { prefersReducedMotion, scrollToTarget, useSmoothScroll } from '../lib/smooth-scroll'
 import { useWorkSteps } from '../lib/work-steps'
@@ -23,24 +24,37 @@ import { introPlayed, playIntro } from '../three/fx'
 
 const Scene = lazy(() => import('../three/Scene'))
 
+// Keep the portfolio navigable if the scene chunk or graphics driver fails.
+class SceneBoundary extends Component<{ children: ReactNode; onFailure: () => void }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch() { this.props.onFailure() }
+  render() { return this.state.failed ? null : this.props.children }
+}
+
 export default function Home() {
   useSmoothScroll()
   // WebGL draws "ANSH" itself once it's up; the h1 stays for screen readers and as the no-WebGL fallback.
   const [webgl, setWebgl] = useState(false)
-  // Loader plays once per visit; it gives up waiting for WebGL after 8s so a broken GPU never blocks the site.
-  const [withLoader] = useState(() => !introPlayed())
-  const [loading, setLoading] = useState(withLoader)
+  const [simple, setSimple] = useState(() => !window.WebGL2RenderingContext)
+  const simplify = useCallback(() => {
+    setWebgl(false)
+    setSimple(true)
+  }, [])
   const [timedOut, setTimedOut] = useState(false)
+  const [withLoader] = useState(() => !simple && !introPlayed())
+  const [loading, setLoading] = useState(withLoader)
   const heroMeta = useRef<HTMLDivElement>(null)
   const heroFade = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    if (simple || webgl) return
     const t = setTimeout(() => setTimedOut(true), 8000)
     return () => clearTimeout(t)
-  }, [])
+  }, [simple, webgl])
 
   useLayoutEffect(() => {
-    if (withLoader) gsap.set([heroMeta.current, document.querySelector('header'), document.getElementById('hero-hud')], { autoAlpha: 0 })
+    if (withLoader) gsap.set([heroMeta.current, document.querySelector('header'), document.getElementById('hero-hud')].filter(Boolean), { autoAlpha: 0 })
     else playIntro(true)
   }, [withLoader])
 
@@ -60,6 +74,7 @@ export default function Home() {
   // works captions: fade in once the screens have swung in, out before they swing away
   // (article progress p = (vh - top) / (height + vh); see src/three/Works.tsx)
   useEffect(() => {
+    if (simple) return
     const triggers = gsap.utils.toArray<HTMLElement>('[id^="work-"]').map((article) => {
       const caption = article.querySelectorAll('.wk-caption > *')
       const pAt = (v: number) => `top ${100 - v * (WORK_VH + 100)}%` // article top position at progress p
@@ -72,10 +87,10 @@ export default function Home() {
       tl.scrollTrigger?.kill()
       tl.kill()
     })
-  }, [])
+  }, [simple])
 
   // works ring: one card per gesture, and never left resting between cards (src/lib/work-steps.ts)
-  useWorkSteps()
+  useWorkSteps(!simple)
 
   // #works etc. from the nav or another page: scroll there once the page (and loader) allow it
   const { hash } = useLocation()
@@ -91,26 +106,28 @@ export default function Home() {
     // element, not a 'header' selector: this runs from the loader's GSAP context, which scopes selectors to the loader
     gsap.to(document.querySelector('header'), { autoAlpha: 1, duration: 0.6, delay: 0.6 })
     gsap.fromTo(heroMeta.current, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.8, delay: 0.8, ease: 'power3.out' })
-    gsap.to(document.getElementById('hero-hud'), { autoAlpha: 1, duration: 0.8, delay: 1 })
+    if (!simple) gsap.to(document.getElementById('hero-hud'), { autoAlpha: 1, duration: 0.8, delay: 1 })
   }
 
   return (
     <>
-      <Suspense fallback={null}>
-        <Scene onReady={() => setWebgl(true)} />
-      </Suspense>
-      {loading && <Loader ready={webgl || timedOut} onDone={finishLoading} />}
+      {!simple && <SceneBoundary onFailure={simplify}>
+        <Suspense fallback={null}>
+          <Scene onReady={() => setWebgl(true)} />
+        </Suspense>
+      </SceneBoundary>}
+      {loading && <Loader ready={webgl || timedOut || simple} onDone={finishLoading} />}
       <Header />
       <main id="content" tabIndex={-1} className="relative z-10 outline-none">
         <section id="top" className="relative flex min-h-svh flex-col justify-end px-4 pb-10 sm:px-8">
+          {simple && <div className="still-hero" aria-hidden />}
           <h1
             className={`display absolute inset-0 flex items-center justify-center text-[clamp(4rem,24vw,24rem)] transition-opacity duration-700 ${webgl ? 'opacity-0' : ''}`}
           >
             {site.name}
           </h1>
-          {/* captions + HUD fade out as the hero scrolls away, so they never ride up under the header */}
           <div ref={heroFade}>
-          <HeroHud />
+          {!simple && <HeroHud />}
           <div ref={heroMeta} className="relative mt-6 flex flex-wrap items-end justify-between gap-4">
             <p className="max-w-md text-lg text-fg/80">{site.tagline}</p>
             <div className="flex items-center gap-4">
@@ -124,6 +141,7 @@ export default function Home() {
           </div>
         </section>
 
+        {simple ? <WorkIndex /> : (
         <Section id="works" label="Works">
           {/* scroll stretch where the glass A turns and big words sweep round the dome (src/three/Story.tsx) */}
           <div id="interlude" className="relative h-[260vh]">
@@ -170,11 +188,12 @@ export default function Home() {
           ))}
         </Section>
 
+        )}
         <About />
         <Services />
         <Stack />
         <Experience />
-        <Contact />
+        <Contact simple={simple} />
       </main>
     </>
   )

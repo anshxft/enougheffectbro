@@ -116,9 +116,11 @@ function WorkScene({ work }: { work: Work }) {
     const live = p > RING_START && p < RING_END
     let anyVisible = false
     const t = state.clock.elapsedTime
-    for (let i = 0; i < n; i++) {
+    // Keep easing the ring and its drift even off-screen. Only visible rings need
+    // material writes, and all uniforms are refreshed on their first visible frame.
+    for (let i = 0; live && i < n; i++) {
       const a = Math.abs(ringPos - i) * step // this card's angle from the front
-      const vis = live ? 1 - smooth(step * 1.05, step * 1.7, a) : 0
+      const vis = 1 - smooth(step * 1.05, step * 1.7, a)
       if (vis > 0.001) anyVisible = true
       const dim = 1 - 0.4 * smooth(step * 0.1, step, a)
       for (const m of [mats.current[i], backs.current[i]]) {

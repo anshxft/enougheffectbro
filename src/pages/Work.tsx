@@ -44,7 +44,7 @@ function WorkView({ slug }: { slug?: string }) {
           mask: 'chars',
           onSplit: (self) => gsap.from(self.chars, { yPercent: 110, duration: 0.9, ease: 'power3.out', stagger: 0.03, delay: 0.35 }),
         })
-        gsap.from('.wk-meta', { y: 20, autoAlpha: 0, duration: 0.7, stagger: 0.08, delay: 0.7 })
+        gsap.fromTo('.wk-meta', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.08, delay: 0.7 })
         // phones: a gentler reveal that finishes sooner, so shots aren't left cropped on a short screen
         const phone = window.innerWidth < 640
         const inset = phone ? '5%' : '12%'

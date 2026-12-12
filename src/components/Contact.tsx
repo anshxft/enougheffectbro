@@ -86,7 +86,7 @@ function FooterLogo() {
 }
 
 // Finale: the prism comes back (src/three/Scene.tsx watches #contact), "Let's talk" rises letter by letter.
-export default function Contact() {
+export default function Contact({ simple }: { simple: boolean }) {
   const root = useRef<HTMLElement>(null)
   const [copied, setCopied] = useState(false)
 
@@ -162,7 +162,7 @@ export default function Contact() {
       </div>
 
       <div className="mt-16">
-        <ParticleLinks />
+        {!simple && <ParticleLinks />}
       </div>
 
       {/* full circle: the hero's glass loop comes back here (the scene places it over this block);
@@ -177,6 +177,7 @@ export default function Contact() {
           whoosh(0.9)
           scrollToY(0, 2.4)
         }}
+        style={simple ? { height: 48 } : undefined}
         className="group relative mt-16 flex h-[70svh] w-full cursor-pointer items-end justify-center pb-4"
         aria-label="Back to the start"
       >
@@ -190,7 +191,7 @@ export default function Contact() {
 
       <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-grid pt-6">
         <div className="flex items-center gap-3">
-          <FooterLogo />
+          {!simple && <FooterLogo />}
           <p className="label">© 2026 {site.name}</p>
         </div>
         <p className="label">Built with React, three.js & GSAP · {site.location}</p>

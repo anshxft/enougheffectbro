@@ -42,8 +42,9 @@ function measureStops(): number[] {
 
 const inZone = (s: number[], y: number) => s.length > 0 && y >= s[0] - EDGE && y <= s[s.length - 1] + EDGE
 
-export function useWorkSteps() {
+export function useWorkSteps(enabled: boolean) {
   useEffect(() => {
+    if (!enabled) return
     let busyUntil = 0
     const isBusy = () => performance.now() < busyUntil
     let last = 0
@@ -137,5 +138,5 @@ export function useWorkSteps() {
       window.removeEventListener('scroll', onScroll)
       window.clearTimeout(settleTimer)
     }
-  }, [])
+  }, [enabled])
 }

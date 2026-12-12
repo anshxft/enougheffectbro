@@ -17,6 +17,7 @@ export default function Cursor() {
     const rx = still ? gsap.quickSetter(r, 'x', 'px') : gsap.quickTo(r, 'x', { duration: 0.35, ease: 'power3.out' })
     const ry = still ? gsap.quickSetter(r, 'y', 'px') : gsap.quickTo(r, 'y', { duration: 0.35, ease: 'power3.out' })
     let shown = false
+    let overControl = false
 
     const move = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return
@@ -28,7 +29,9 @@ export default function Cursor() {
       dy(e.clientY)
       rx(e.clientX)
       ry(e.clientY)
-      const hot = (e.target instanceof Element ? e.target.closest('a, button') : null)
+      const hot = e.target instanceof Element && !!e.target.closest('a, button')
+      if (hot === overControl) return
+      overControl = hot
       gsap.to(r, { scale: hot ? 1.8 : 1, duration: 0.25, overwrite: 'auto' })
     }
     const leave = () => {

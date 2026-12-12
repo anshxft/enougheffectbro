@@ -11,7 +11,7 @@ const useGo = () => useContext(GoContext)
 // the route changes underneath, then the panel carries on up and off the new page.
 export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const wall = useRef<HTMLDivElement>(null)
   const covering = useRef(false)
   const first = useRef(true)
@@ -24,7 +24,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     const url = new URL(to, window.location.href)
     if (prefersReducedMotion() || !curtain || url.pathname === pathname) {
       navigate(to)
-      if (url.pathname === pathname && url.hash) setTimeout(() => scrollToTarget(url.hash), 60)
+      if (url.pathname === pathname && url.hash && url.hash === hash) setTimeout(() => scrollToTarget(url.hash), 60)
       return
     }
     covering.current = true

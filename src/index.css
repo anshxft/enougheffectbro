@@ -94,3 +94,21 @@ html.custom-cursor,
 html.custom-cursor * {
   cursor: none !important;
 }
+
+.still-hero {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #252525, transparent 68%);
+  isolation: isolate;
+}
+.still-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, #fff2 1px, transparent 1.5px) center / 18px 18px;
+  mask-image: linear-gradient(transparent 5%, black 48%, transparent 85%);
+}
+/* The custom cursor is below a modal in the browser's top layer. */
+html.custom-cursor dialog[open], html.custom-cursor dialog[open] * { cursor: auto !important; }
+html.custom-cursor dialog[open] :is(button, a, button *, a *) { cursor: pointer !important; }

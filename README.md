@@ -1,6 +1,6 @@
 # Ansh — portfolio
 
-Personal site of Ansh: developer, designer and web3 builder. A scroll-driven WebGL page with a refracting glass "A", glitch transitions and two case studies: [PredictArc](https://arcpredict.xyz) and [Heldby](https://heldby.vercel.app).
+Personal site of Ansh, a developer and designer from India. The homepage pairs a glass WebGL loop with a direct index of four case studies. Open Index to jump to a case study without moving the scroll position. Browsers without WebGL 2 use a static layout.
 
 Live: https://enougheffectbro.vercel.app
 

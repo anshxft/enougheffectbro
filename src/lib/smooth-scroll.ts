@@ -45,13 +45,13 @@ const done = () => {
 
 // Jump/scroll to an element, through Lenis when it's running.
 export function scrollToTarget(selector: string, immediate = false) {
-  const el = document.querySelector(selector)
+  const el = document.getElementById(selector.slice(1))
   if (!(el instanceof HTMLElement)) return
   if (lenis) {
     autoScrolling = !immediate
     lenis.scrollTo(el, { immediate, onComplete: done })
   }
-  else el.scrollIntoView({ behavior: immediate ? 'instant' : 'smooth' })
+  else el.scrollIntoView({ behavior: immediate || prefersReducedMotion() ? 'instant' : 'smooth' })
 }
 
 // Smoothly scroll to a y position (through Lenis when it's running).

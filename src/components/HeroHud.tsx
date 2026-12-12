@@ -15,23 +15,49 @@ export default function HeroHud() {
   const hex = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)')
     let raf = 0
+    let lastTint = ''
+    let lastAngle = ''
     const tick = () => {
       raf = requestAnimationFrame(tick)
-      if (window.scrollY > window.innerHeight) return // hero gone: nothing to update
       hud.q.forEach((v, i) => {
         const el = quat.current[i]
         // ".42" style like a debug readout, but keep "1.00"
         const s = Math.abs(v).toFixed(2)
-        if (el) el.textContent = (v < 0 ? '-' : ' ') + (s.startsWith('0') ? s.slice(1) : s)
+        const value = (v < 0 ? '-' : ' ') + (s.startsWith('0') ? s.slice(1) : s)
+        if (el && el.textContent !== value) el.textContent = value
       })
-      needle.current?.setAttribute('transform', `rotate(${((hud.yaw * 180) / Math.PI).toFixed(1)} 40 40)`)
+      const angle = ((hud.yaw * 180) / Math.PI).toFixed(1)
+      if (angle !== lastAngle) {
+        needle.current?.setAttribute('transform', `rotate(${angle} 40 40)`)
+        lastAngle = angle
+      }
       const color = '#' + hud.tint.map(toHex).join('')
+      if (color === lastTint) return
+      lastTint = color
       if (swatch.current) swatch.current.style.background = color
       if (hex.current) hex.current.textContent = color.toUpperCase()
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    // The readout is CSS-hidden on small screens and transparent after the hero.
+    const sync = () => {
+      if (desktop.matches && window.scrollY <= window.innerHeight) {
+        if (!raf) raf = requestAnimationFrame(tick)
+      } else if (raf) {
+        cancelAnimationFrame(raf)
+        raf = 0
+      }
+    }
+    sync()
+    desktop.addEventListener('change', sync)
+    window.addEventListener('scroll', sync, { passive: true })
+    window.addEventListener('resize', sync)
+    return () => {
+      desktop.removeEventListener('change', sync)
+      window.removeEventListener('scroll', sync)
+      window.removeEventListener('resize', sync)
+      cancelAnimationFrame(raf)
+    }
   }, [])
 
   return (
