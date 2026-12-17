@@ -16,9 +16,9 @@ import {
 
 export const site = {
   name: 'Ansh',
-  tagline: 'Developer, designer & web3 builder from India. 18.',
+  tagline: 'I design and build onchain products, multiplayer games, and interactive web experiences.',
   location: 'India',
-  status: 'just chilling',
+  status: 'Independent builder',
   // contact line: what I'm probably doing at this hour in India (checked in order, `until` is exclusive)
   hours: [
     { until: 6, status: 'probably asleep, replies in the morning' },

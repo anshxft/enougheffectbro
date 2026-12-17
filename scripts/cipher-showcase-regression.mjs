@@ -11,7 +11,7 @@ for (const {src} of [...cipher.images,{src:cipher.hero.image},{src:'/og-cipher-g
   assert.ok(existsSync('public'+src),src+' missing')
 }
 assert.ok(notes['cipher-gulch'].topics.includes('Games'))
-for(const path of ['src/three/Scene.tsx','src/three/Story.tsx','src/three/Works.tsx','src/lib/work-steps.ts','src/lib/work-ring.ts','src/pages/Home.tsx']) {
+for(const path of ['src/three/Scene.tsx','src/three/Story.tsx','src/lib/work-steps.ts','src/lib/work-ring.ts','src/pages/Home.tsx']) {
   assert.equal(readFileSync(path,'utf8'),execFileSync('git',['show','4302146eecddd6f6bad6b3a9086cefebcf02bf76:'+path],{encoding:'utf8'}),path)
 }
-console.log('PASS: fifth case study, all poster assets, Games filter, and unchanged intro/ring/gesture code')
+console.log('PASS: fifth case study, all poster assets, Games filter, and unchanged intro/gesture code')

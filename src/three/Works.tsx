@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { works, type Work } from '../content'
 import { input } from './input'
 import { ambient } from './palette'
+import { updateProjectScreen } from './screen-updates'
 import { RING_END, RING_START, ringX } from '../lib/work-ring'
 import screenVert from './shaders/screen.vert'
 import screenFrag from './shaders/screen.frag'
@@ -52,16 +53,6 @@ function Screen({ mat, texture, width, bend, segments, dim = 1, back = false, ..
       <shaderMaterial ref={mat} vertexShader={screenVert} fragmentShader={screenFrag} uniforms={uniforms} transparent depthWrite={false} />
     </mesh>
   )
-}
-
-function updateScreen(mat: THREE.ShaderMaterial | null, reveal: number, dim: number, time: number) {
-  if (!mat) return
-  // The transparent plane never writes depth. Skip only zero alpha, not the tail of a fade.
-  mat.visible = reveal !== 0
-  if (!mat.visible) return
-  mat.uniforms.uReveal.value = reveal
-  mat.uniforms.uDim.value = dim
-  mat.uniforms.uTime.value = time
 }
 
 // One project, driven by its DOM section (#work-<slug>): its screenshots stand on the ring one
@@ -119,8 +110,8 @@ function WorkScene({ work }: { work: Work }) {
       const vis = 1 - smooth(step * 1.05, step * 1.7, a)
       if (vis > 0.001) anyVisible = true
       const dim = 1 - 0.4 * smooth(step * 0.1, step, a)
-      updateScreen(mats.current[i], vis, dim, t)
-      updateScreen(backs.current[i], vis, dim, t)
+      updateProjectScreen(mats.current[i], vis, dim, t)
+      updateProjectScreen(backs.current[i], vis, dim, t)
     }
     o.visible = anyVisible
 

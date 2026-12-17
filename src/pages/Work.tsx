@@ -9,6 +9,7 @@ import NotFound from './NotFound'
 import { TLink } from '../components/PageTransition'
 import { works } from '../content'
 import { usePageMeta } from '../lib/page-meta'
+import { caseBriefs } from '../lib/case-brief'
 import { useSmoothScroll } from '../lib/smooth-scroll'
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP)
@@ -61,6 +62,7 @@ function WorkView({ slug }: { slug?: string }) {
   )
 
   if (!work) return <NotFound />
+  const brief = caseBriefs[work.slug]
 
   return (
     <>
@@ -111,7 +113,31 @@ function WorkView({ slug }: { slug?: string }) {
           )}
         </figure>
 
-        <p className="wk-up mt-24 max-w-3xl bg-bg text-2xl leading-snug sm:text-4xl">{work.summary}</p>
+        <section aria-labelledby="project-brief" className="mt-16 grid gap-8 border-y border-fg/20 bg-bg/95 px-4 py-8 sm:mt-24 sm:p-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(18rem,1fr)] lg:gap-14">
+          <div>
+            <h2 id="project-brief" className="label text-fg/75!">Project brief</h2>
+            <p className="wk-up mt-4 max-w-3xl text-pretty text-2xl leading-snug tracking-tight sm:text-[clamp(1.65rem,3.5vw,2.5rem)]">{work.summary}</p>
+          </div>
+          {brief && (
+            <dl className="grid content-start grid-cols-2 gap-x-4 gap-y-5 border-t border-fg/15 pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+              <div>
+                <dt className="label text-fg/65!">Format</dt>
+                <dd className="mt-1 text-sm text-fg/90">{brief.format}</dd>
+              </div>
+              <div>
+                <dt className="label text-fg/65!">Environment</dt>
+                <dd className="mt-1 text-sm text-fg/90">{brief.network}</dd>
+              </div>
+              <div className="col-span-2 border-t border-fg/15 pt-4">
+                <dt className="label text-fg/65!">Design decision</dt>
+                <dd className="mt-1.5 max-w-prose text-sm leading-relaxed text-fg/85">{brief.decision}</dd>
+                {brief.source && (
+                  <dd><a href={brief.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-sm underline decoration-fg/40 underline-offset-4 hover:decoration-fg">{brief.source.label} <span aria-hidden>↗</span><span className="sr-only"> (opens in a new tab)</span></a></dd>
+                )}
+              </div>
+            </dl>
+          )}
+        </section>
 
         {work.devices && (
           <figure className="wk-shot mt-24 mix-blend-screen">
