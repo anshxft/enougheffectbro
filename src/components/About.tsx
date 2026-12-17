@@ -27,68 +27,57 @@ function Odometer({ value }: { value: number }) {
   )
 }
 
-function Optic() {
+const LEAD = 'Interfaces.'
+const HIGHLIGHT = 'Smart contracts.'
+
+function PrismStudy({ night }: { night: boolean }) {
   return (
-    <svg className="ab-optic" viewBox="0 0 240 188" fill="none" aria-hidden="true">
-      <path className="ab-optic-frame" d="M5 24V5h19m192 0h19v19m0 140v19h-19m-192 0H5v-19M5 94h230M120 5v178" />
-      <g className="ab-optic-outline">
-        <circle cx="120" cy="94" r="69" strokeDasharray="1 5" />
-        <circle cx="120" cy="94" r="62" />
-        <circle cx="120" cy="94" r="41" />
-        <ellipse cx="120" cy="94" rx="62" ry="21" transform="rotate(-32 120 94)" />
-        <ellipse cx="120" cy="94" rx="62" ry="21" transform="rotate(32 120 94)" />
-      </g>
-      <g className="ab-optic-sweep">
-        <path d="M120 94 171 58a62 62 0 0 1 11 36Z" fill="currentColor" fillOpacity=".11" stroke="none" />
-        <path d="M120 94h62" />
-        <circle cx="182" cy="94" r="3" fill="currentColor" stroke="none" />
-      </g>
-      <path d="M113 94h14m-7-7v14" />
-      <text x="14" y="23">A / 01</text>
-      <text x="179" y="171">FIG. 01</text>
-    </svg>
+    <figure className="ab-prism" aria-hidden="true">
+      <div className="ab-prism-grid" />
+      <div className="ab-prism-turn">
+        <img src="/about/glass-mobius.webp" alt="" width="560" height="560" decoding="async" loading="lazy" />
+        <span className="ab-prism-mask"><span className="ab-prism-light" /></span>
+      </div>
+      <figcaption><span>{night ? 'X-ray' : 'Glass study'}</span><span>01 / ∞</span></figcaption>
+    </figure>
   )
 }
 
-// Both passes share the same geometry so the aperture never displaces the copy.
+// Normal and X-ray views share the same geometry, keeping the lens aligned.
 function Stage({ night = false }: { night?: boolean }) {
   return (
     <div className="ab-copy">
       <div className="ab-rail">
         <span><b>01</b> / About</span>
-        <span>{night ? site.night.corner : `${site.location} · Web3 builder`}</span>
+        <span>{night ? 'India · After hours' : `${site.location} · Web3 builder`}</span>
       </div>
 
       <div className="ab-hero">
         <div className="ab-head">
-          <p className="ab-eyebrow"><i /> {night ? 'After hours' : 'Builder profile'}</p>
-          <h2 id={night ? undefined : 'about-title'} className="ab-statement display" aria-label={`${site.aboutLead} ${site.aboutHighlight}`}>
-            <span className="ab-title-lead" aria-hidden="true">{site.aboutLead.split(' ').map((word, i) => <span className="ab-word" key={i}>{word}{' '}</span>)}</span>
-            <span className="ab-highlight" aria-hidden="true">
-              <span>{site.aboutHighlight}</span>
-              <span className="ab-hl-cover">{site.aboutHighlight}</span>
-            </span>
+          <p className="ab-eyebrow"><i /> Design &amp; engineering</p>
+          <h2 id={night ? undefined : 'about-title'} className="ab-statement display" aria-label={`${LEAD} ${HIGHLIGHT}`}>
+            <span className="ab-title-lead" aria-hidden="true"><span className="ab-word">{LEAD}</span></span>
+            <span className="ab-highlight" aria-hidden="true">{HIGHLIGHT}<span className="ab-hl-cover">{HIGHLIGHT}</span></span>
           </h2>
         </div>
-        <p className="ab-outline display" aria-hidden="true">ABOUT</p>
-        <Optic />
+        <PrismStudy night={night} />
       </div>
 
       <div className="ab-detail">
-        <dl className="ab-stats">
-          {site.aboutStats.map((stat, i) => (
-            <div key={stat.label} className="ab-stat">
-              <dt>{night ? site.night.stats[i] : stat.label}</dt>
-              <dd className="display"><Odometer value={stat.value} /></dd>
-            </div>
-          ))}
-        </dl>
         <div className="ab-bio">
           <p className="ab-para">{site.about}</p>
           <ul className="ab-skills">
             {(night ? site.night.skills : site.skills).map((skill) => <li key={skill} className="ab-skill">{skill}</li>)}
           </ul>
         </div>
+        <dl className="ab-stats">
+          {site.aboutStats.map((stat, i) => (
+            <div key={stat.label} className="ab-stat">
+              <dt>{night ? site.night.stats[i] : stat.label}</dt>
+              <dd><Odometer value={stat.value} /></dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </div>
   )
@@ -116,16 +105,16 @@ export default function About() {
     const rim = ring.current!
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo(s, { clipPath: 'inset(100% 0% 0% 0%)' }, {
+      gsap.fromTo(s, { clipPath: 'inset(0% 0% 24% 0%)' }, {
         clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
         scrollTrigger: { trigger: section, start: 'top bottom', end: 'top top', scrub: true, onEnter: () => whoosh(0.6) },
       })
       const scrollTrigger = { trigger: section, start: 'top 85%', end: 'top 2%', scrub: 0.35 }
       gsap.timeline({ scrollTrigger })
-        .fromTo('.ab-word', { opacity: 0.73 }, { opacity: 1, duration: 0.45, stagger: { amount: 0.24, from: 'start' } })
+        .fromTo('.ab-word', { y: 8, opacity: 0.82 }, { y: 0, opacity: 1, duration: 0.45, stagger: { amount: 0.18, from: 'start' } })
         .fromTo('.ab-hl-cover', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: 'power3.inOut', onComplete: () => tick() }, 0.28)
-        .fromTo('.ab-optic-sweep', { rotation: -100, svgOrigin: '120 94' }, { rotation: 25, duration: 0.95, ease: 'power2.out' }, 0)
-        .fromTo('.ab-outline', { xPercent: 5 }, { xPercent: -8, duration: 0.95, ease: 'none' }, 0)
+        .fromTo('.ab-prism-turn', { y: 15, rotationY: -23, rotationZ: -10, scale: 0.94 }, { y: 0, rotationY: 14, rotationZ: 4, scale: 1, duration: 1.05, ease: 'power2.out' }, 0)
+        .fromTo('.ab-prism-light', { xPercent: -140 }, { xPercent: 135, duration: 1.05, ease: 'power1.inOut' }, 0)
       const reveal = { trigger: section, start: 'top 54%' }
       gsap.from('.ab-stat', { y: 12, opacity: 0.78, duration: 0.7, ease: 'power3.out', scrollTrigger: reveal })
       root.current!.querySelectorAll<HTMLElement>('.ab-wheel').forEach((wheel, i) => {
@@ -232,14 +221,14 @@ export default function About() {
         </div>
         <div ref={ring} className="ab-ring" aria-hidden="true" />
         <div className="ab-footer">
-          <p>Profile / <span>{open ? 'After hours' : 'Daylight'}</span></p>
-          <button type="button" className="ab-switch" aria-label="Night Shift" aria-pressed={open} onClick={() => toggle(!open)}>
+          <p>View / <span>{open ? 'X-ray' : 'Profile'}</span></p>
+          <button type="button" className="ab-switch" aria-label="X-ray" aria-pressed={open} onClick={() => toggle(!open)}>
             <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6.2" /><path d="M9 2.8a6.2 6.2 0 0 0 0 12.4Z" fill="currentColor" stroke="none" /></svg>
-            Night Shift
+            X-ray
             <span className="ab-switch-state">{open ? 'ON' : 'OFF'}</span>
           </button>
         </div>
-        <p className="sr-only" role="status">{open ? 'Night Shift active. After-hours workflow: debug, test, replay, deploy.' : ''}</p>
+        <p className="sr-only" role="status">{open ? 'X-ray view active. After-hours workflow: debug, test, replay, deploy.' : ''}</p>
       </div>
     </section>
   )
