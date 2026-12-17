@@ -27,68 +27,66 @@ function Odometer({ value }: { value: number }) {
   )
 }
 
-function Optic() {
+const LEAD = 'Good to use.'
+const HIGHLIGHT = 'Built to verify.'
+
+function Signal({ night }: { night: boolean }) {
+  const trace = 'M25 107H96C128 107 142 47 178 47H224C264 47 270 107 308 107H365'
   return (
-    <svg className="ab-optic" viewBox="0 0 240 188" fill="none" aria-hidden="true">
-      <path className="ab-optic-frame" d="M5 24V5h19m192 0h19v19m0 140v19h-19m-192 0H5v-19M5 94h230M120 5v178" />
-      <g className="ab-optic-outline">
-        <circle cx="120" cy="94" r="69" strokeDasharray="1 5" />
-        <circle cx="120" cy="94" r="62" />
-        <circle cx="120" cy="94" r="41" />
-        <ellipse cx="120" cy="94" rx="62" ry="21" transform="rotate(-32 120 94)" />
-        <ellipse cx="120" cy="94" rx="62" ry="21" transform="rotate(32 120 94)" />
-      </g>
-      <g className="ab-optic-sweep">
-        <path d="M120 94 171 58a62 62 0 0 1 11 36Z" fill="currentColor" fillOpacity=".11" stroke="none" />
-        <path d="M120 94h62" />
-        <circle cx="182" cy="94" r="3" fill="currentColor" stroke="none" />
-      </g>
-      <path d="M113 94h14m-7-7v14" />
-      <text x="14" y="23">A / 01</text>
-      <text x="179" y="171">FIG. 01</text>
-    </svg>
+    <figure className="ab-signal" aria-hidden="true">
+      <div className="ab-signal-caption"><span>01 · Signal path</span><span>{night ? 'Blueprint' : '01 / 02'}</span></div>
+      <svg viewBox="0 0 390 155" fill="none">
+        <path className="ab-signal-grid" d="M25 15v124m85-124v124m85-124v124m85-124v124m85-124v124M25 47h340M25 107h340" />
+        <path className="ab-signal-ghost" d={trace} />
+        <path className="ab-signal-live" d={trace} pathLength="1" />
+        <rect className="ab-signal-block" x="170" y="30" width="56" height="34" rx="7" />
+        <path className="ab-signal-glyph" d="m188 47 7 6 14-13" />
+        <circle className="ab-signal-point" cx="25" cy="107" r="6" />
+        <circle className="ab-signal-point" cx="365" cy="107" r="6" />
+        <circle className="ab-signal-core" cx="25" cy="107" r="2" />
+        <circle className="ab-signal-core" cx="365" cy="107" r="2" />
+      </svg>
+      <div className="ab-signal-caption ab-signal-end"><span>Interface</span><span>Smart contract</span></div>
+    </figure>
   )
 }
 
-// Both passes share the same geometry so the aperture never displaces the copy.
+// Studio and Blueprint share the same geometry, keeping the lens aligned.
 function Stage({ night = false }: { night?: boolean }) {
   return (
     <div className="ab-copy">
       <div className="ab-rail">
         <span><b>01</b> / About</span>
-        <span>{night ? site.night.corner : `${site.location} · Web3 builder`}</span>
+        <span>{night ? 'India · After hours' : `${site.location} · Builder`}</span>
       </div>
 
       <div className="ab-hero">
         <div className="ab-head">
-          <p className="ab-eyebrow"><i /> {night ? 'After hours' : 'Builder profile'}</p>
-          <h2 id={night ? undefined : 'about-title'} className="ab-statement display" aria-label={`${site.aboutLead} ${site.aboutHighlight}`}>
-            <span className="ab-title-lead" aria-hidden="true">{site.aboutLead.split(' ').map((word, i) => <span className="ab-word" key={i}>{word}{' '}</span>)}</span>
-            <span className="ab-highlight" aria-hidden="true">
-              <span>{site.aboutHighlight}</span>
-              <span className="ab-hl-cover">{site.aboutHighlight}</span>
-            </span>
+          <p className="ab-eyebrow"><i /> Design &amp; engineering</p>
+          <h2 id={night ? undefined : 'about-title'} className="ab-statement" aria-label={`${LEAD} ${HIGHLIGHT}`}>
+            <span className="ab-title-lead" aria-hidden="true">{LEAD.split(' ').map((word, i) => <span className="ab-word" key={i}>{word}{' '}</span>)}</span>
+            <span className="ab-highlight" aria-hidden="true">{HIGHLIGHT}<span className="ab-hl-cover" /></span>
           </h2>
         </div>
-        <p className="ab-outline display" aria-hidden="true">ABOUT</p>
-        <Optic />
+        <p className="ab-outline" aria-hidden="true">01</p>
+        <Signal night={night} />
       </div>
 
       <div className="ab-detail">
-        <dl className="ab-stats">
-          {site.aboutStats.map((stat, i) => (
-            <div key={stat.label} className="ab-stat">
-              <dt>{night ? site.night.stats[i] : stat.label}</dt>
-              <dd className="display"><Odometer value={stat.value} /></dd>
-            </div>
-          ))}
-        </dl>
         <div className="ab-bio">
           <p className="ab-para">{site.about}</p>
           <ul className="ab-skills">
             {(night ? site.night.skills : site.skills).map((skill) => <li key={skill} className="ab-skill">{skill}</li>)}
           </ul>
         </div>
+        <dl className="ab-stats">
+          {site.aboutStats.map((stat, i) => (
+            <div key={stat.label} className="ab-stat">
+              <dt>{night ? site.night.stats[i] : stat.label}</dt>
+              <dd><Odometer value={stat.value} /></dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </div>
   )
@@ -116,15 +114,15 @@ export default function About() {
     const rim = ring.current!
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo(s, { clipPath: 'inset(100% 0% 0% 0%)' }, {
+      gsap.fromTo(s, { clipPath: 'inset(0% 0% 24% 0%)' }, {
         clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
         scrollTrigger: { trigger: section, start: 'top bottom', end: 'top top', scrub: true, onEnter: () => whoosh(0.6) },
       })
       const scrollTrigger = { trigger: section, start: 'top 85%', end: 'top 2%', scrub: 0.35 }
       gsap.timeline({ scrollTrigger })
-        .fromTo('.ab-word', { opacity: 0.73 }, { opacity: 1, duration: 0.45, stagger: { amount: 0.24, from: 'start' } })
+        .fromTo('.ab-word', { y: 8, opacity: 0.82 }, { y: 0, opacity: 1, duration: 0.45, stagger: { amount: 0.18, from: 'start' } })
         .fromTo('.ab-hl-cover', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: 'power3.inOut', onComplete: () => tick() }, 0.28)
-        .fromTo('.ab-optic-sweep', { rotation: -100, svgOrigin: '120 94' }, { rotation: 25, duration: 0.95, ease: 'power2.out' }, 0)
+        .fromTo('.ab-signal-live', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.out' }, 0.12)
         .fromTo('.ab-outline', { xPercent: 5 }, { xPercent: -8, duration: 0.95, ease: 'none' }, 0)
       const reveal = { trigger: section, start: 'top 54%' }
       gsap.from('.ab-stat', { y: 12, opacity: 0.78, duration: 0.7, ease: 'power3.out', scrollTrigger: reveal })
@@ -232,14 +230,14 @@ export default function About() {
         </div>
         <div ref={ring} className="ab-ring" aria-hidden="true" />
         <div className="ab-footer">
-          <p>Profile / <span>{open ? 'After hours' : 'Daylight'}</span></p>
-          <button type="button" className="ab-switch" aria-label="Night Shift" aria-pressed={open} onClick={() => toggle(!open)}>
+          <p>View / <span>{open ? 'Blueprint' : 'Studio'}</span></p>
+          <button type="button" className="ab-switch" aria-label="Blueprint" aria-pressed={open} onClick={() => toggle(!open)}>
             <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6.2" /><path d="M9 2.8a6.2 6.2 0 0 0 0 12.4Z" fill="currentColor" stroke="none" /></svg>
-            Night Shift
+            Blueprint
             <span className="ab-switch-state">{open ? 'ON' : 'OFF'}</span>
           </button>
         </div>
-        <p className="sr-only" role="status">{open ? 'Night Shift active. After-hours workflow: debug, test, replay, deploy.' : ''}</p>
+        <p className="sr-only" role="status">{open ? 'Blueprint active. After-hours workflow: debug, test, replay, deploy.' : ''}</p>
       </div>
     </section>
   )
