@@ -31,7 +31,7 @@ export const site = {
     { label: 'X', href: 'https://x.com/imalanxx' },
   ],
   about:
-    'I’m Ansh. I built PredictArc for yes-or-no markets and Heldby for freelance escrow. In both, I want people to understand the rules before they sign.',
+    'I build onchain products that make it clear what you’re agreeing to before you sign a transaction.',
   skills: ['React', 'Solidity', 'Motion', 'AI agents'],
   // big statement in the About section; the highlight closes it in an inverted block
   aboutLead: 'I build the interface and the',
