@@ -132,7 +132,7 @@ function WorkView({ slug }: { slug?: string }) {
                 <dt className="label text-fg/65!">Design decision</dt>
                 <dd className="mt-1.5 max-w-prose text-sm leading-relaxed text-fg/85">{brief.decision}</dd>
                 {brief.source && (
-                  <dd><a href={brief.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-sm underline decoration-fg/40 underline-offset-4 hover:decoration-fg">{brief.source.label} <span aria-hidden>↗</span><span className="sr-only"> (opens in a new tab)</span></a></dd>
+                  <dd><a href={brief.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-sm underline decoration-fg/40 underline-offset-4 hover:decoration-fg">{brief.source.label} <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3 13 13 3M6 3h7v7" /></svg><span className="sr-only"> (opens in a new tab)</span></a></dd>
                 )}
               </div>
             </dl>
