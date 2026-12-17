@@ -75,7 +75,7 @@ export default function Home() {
   // (article progress p = (vh - top) / (height + vh); see src/three/Works.tsx)
   useEffect(() => {
     if (simple) return
-    const triggers = gsap.utils.toArray<HTMLElement>('[id^="work-"]').map((article) => {
+    const triggers = gsap.utils.toArray<HTMLElement>('article[id^="work-"]').map((article) => {
       const caption = article.querySelectorAll('.wk-caption > *')
       const pAt = (v: number) => `top ${100 - v * (WORK_VH + 100)}%` // article top position at progress p
       return gsap.timeline({ scrollTrigger: { trigger: article, start: pAt(0.18), end: pAt(0.8), scrub: true } })
@@ -189,6 +189,7 @@ export default function Home() {
         </Section>
 
         )}
+        {!simple && <WorkIndex id="project-directory" />}
         <About />
         <Services />
         <Stack />

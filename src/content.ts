@@ -31,22 +31,22 @@ export const site = {
     { label: 'X', href: 'https://x.com/imalanxx' },
   ],
   about:
-    "I'm Ansh, an 18-year-old developer and designer from India. Right now I ship web3 products on Arc, like prediction markets and escrow, where real USDC moves through my contracts. I also trade crypto.",
-  skills: ['Dev', 'Design', 'Web3', 'Crypto trading'],
+    'I’m Ansh. I built PredictArc for yes-or-no markets and Heldby for freelance escrow. In both, I want people to understand the rules before they sign.',
+  skills: ['React', 'Solidity', 'Motion', 'AI agents'],
   // big statement in the About section; the highlight closes it in an inverted block
-  aboutLead: 'I build on-chain products where',
-  aboutHighlight: 'real money moves.',
+  aboutLead: 'I build the interface and the',
+  aboutHighlight: 'smart contract.',
   aboutStats: [
     { value: 18, label: 'Years old' },
-    { value: 2, label: 'Products on Arc' },
+    { value: 2, label: 'Apps on Arc' },
   ],
   // the About section's x-ray under the cursor lens: same words, these labels instead
   night: {
     corner: 'India · 3:00 am',
-    stats: ['3 am, usual bedtime', 'market never sleeps'],
-    skills: ['Charts after dark', 'Ships before sunrise', 'Late deploys', 'Debugging'],
-    hint: 'Move your cursor over the page to x-ray it',
-    hintTouch: 'Tap anywhere to x-ray the page',
+    stats: ['And counting', 'After hours'],
+    skills: ['Debug', 'Test', 'Replay', 'Deploy'],
+    hint: 'Move to reveal the night shift',
+    hintTouch: 'Tap to reveal the night shift',
   },
 }
 
@@ -179,9 +179,24 @@ export const works: Work[] = [
 ]
 
 export const services = [
-  { title: 'Dev', body: 'Full-stack web apps and the smart contracts behind them, tested.', tags: ['React', 'TypeScript', 'Solidity', 'Foundry'] },
-  { title: 'Design', body: 'Interfaces and brand for the products I build.', tags: ['Interfaces', 'Brand', 'Motion', '3D'] },
-  { title: 'Web3', body: 'On-chain products on Arc: prediction markets, escrow, USDC payments.', tags: ['Arc', 'USDC', 'Escrow', 'Markets'] },
+  {
+    title: 'Dev',
+    body: 'I built a tool where three AI agents review code independently, then reveal their verdicts together. A human has the final say.',
+    tags: ['Switch', 'AI agents', 'Discord'],
+    project: 'sealroom',
+  },
+  {
+    title: 'Design',
+    body: 'I designed the market cards, activity feed and share images for PredictArc so people can follow a prediction from one screen to the next.',
+    tags: ['Product UI', 'React', 'Motion'],
+    project: 'predictarc',
+  },
+  {
+    title: 'Web3',
+    body: 'I wrote the escrow rules for freelance work on Arc, including how to split a payment and when to refund a client.',
+    tags: ['Solidity', 'Foundry', 'USDC'],
+    project: 'heldby',
+  },
 ]
 
 export const experience = [
@@ -197,17 +212,17 @@ export const stack: { name: string; group: string; note: string; icon?: { path: 
   { name: 'Solidity', group: 'Contracts', note: 'PredictArc and Heldby contracts', icon: siSolidity },
   { name: 'Foundry', group: 'Contracts', note: "Heldby's contract tests" },
   { name: 'Hardhat', group: 'Contracts', note: 'PredictArc deploys and tests' },
-  { name: 'OpenZeppelin', group: 'Contracts', note: 'Battle-tested pieces in Heldby', icon: siOpenzeppelin },
-  { name: 'wagmi', group: 'Web3', note: 'Wallet connect in Heldby', icon: siWagmi },
-  { name: 'viem', group: 'Web3', note: 'Chain reads in both apps' },
-  { name: 'React', group: 'Frontend', note: 'Every frontend I ship', icon: siReact },
-  { name: 'Next.js', group: 'Frontend', note: "Heldby's app", icon: siNextdotjs },
-  { name: 'TypeScript', group: 'Frontend', note: 'Across every project', icon: siTypescript },
-  { name: 'Tailwind', group: 'Frontend', note: 'PredictArc and this site', icon: siTailwindcss },
-  { name: 'Vite', group: 'Frontend', note: 'PredictArc and this site', icon: siVite },
+  { name: 'OpenZeppelin', group: 'Contracts', note: 'Contract libraries in Heldby', icon: siOpenzeppelin },
+  { name: 'wagmi', group: 'Web3', note: 'Wallet connections in Heldby', icon: siWagmi },
+  { name: 'viem', group: 'Web3', note: 'Arc data for PredictArc and Heldby' },
+  { name: 'React', group: 'Frontend', note: 'Market views in PredictArc', icon: siReact },
+  { name: 'Next.js', group: 'Frontend', note: 'Escrow interface for Heldby', icon: siNextdotjs },
+  { name: 'TypeScript', group: 'Frontend', note: 'Sooth’s interface and this site', icon: siTypescript },
+  { name: 'Tailwind', group: 'Frontend', note: 'Layouts for PredictArc and this site', icon: siTailwindcss },
+  { name: 'Vite', group: 'Frontend', note: 'Builds for PredictArc and this site', icon: siVite },
   { name: 'three.js', group: 'Motion', note: 'The glass loop on this site', icon: siThreedotjs },
-  { name: 'GSAP', group: 'Motion', note: 'Every scroll animation here', icon: siGsap },
-  { name: 'Lenis', group: 'Motion', note: 'The smooth scroll you feel' },
-  { name: 'Vercel', group: 'Ship', note: 'Hosting and serverless functions', icon: siVercel },
-  { name: 'GitHub', group: 'Ship', note: 'Code, history, deploys', icon: siGithub },
+  { name: 'GSAP', group: 'Motion', note: 'The scroll choreography here', icon: siGsap },
+  { name: 'Lenis', group: 'Motion', note: 'Smooth scrolling on this site' },
+  { name: 'Vercel', group: 'Ship', note: 'Serverless functions for PredictArc', icon: siVercel },
+  { name: 'GitHub', group: 'Ship', note: 'GitHub Actions for Sooth', icon: siGithub },
 ]

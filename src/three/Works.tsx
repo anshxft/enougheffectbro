@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useTexture } from '@react-three/drei'
 import * as THREE from 'three'
@@ -23,7 +23,7 @@ const smooth = (a: number, b: number, v: number) => {
 // Curved screenshot plane; its uniforms are driven per frame through the material ref.
 type ScreenProps = Omit<React.ComponentProps<'mesh'>, 'ref'> & {
   mat: React.Ref<THREE.ShaderMaterial>
-  meshRef?: React.Ref<THREE.Mesh>
+  texture: THREE.Texture
   width: number
   bend: number
   segments: number
@@ -31,12 +31,12 @@ type ScreenProps = Omit<React.ComponentProps<'mesh'>, 'ref'> & {
   back?: boolean
 }
 
-function Screen({ mat, meshRef, width, bend, segments, dim = 1, back = false, ...rest }: ScreenProps) {
+function Screen({ mat, texture, width, bend, segments, dim = 1, back = false, ...rest }: ScreenProps) {
   const uniforms = useMemo(
     () => ({
-      uTexA: { value: null as THREE.Texture | null },
-      uTexB: { value: null as THREE.Texture | null },
-      uMix: { value: 0 },
+      uTexA: { value: texture },
+      uTexB: { value: texture },
+      uMix: { value: 1 },
       uReveal: { value: 0 },
       uTime: { value: 0 },
       uBend: { value: bend },
@@ -44,14 +44,24 @@ function Screen({ mat, meshRef, width, bend, segments, dim = 1, back = false, ..
       uDim: { value: dim },
       uBack: { value: back ? 1 : 0 },
     }),
-    [bend, dim, back],
+    [texture, bend, dim, back],
   )
   return (
-    <mesh ref={meshRef} {...rest}>
+    <mesh {...rest}>
       <planeGeometry args={[width, width / ASPECT, segments, 1]} />
       <shaderMaterial ref={mat} vertexShader={screenVert} fragmentShader={screenFrag} uniforms={uniforms} transparent depthWrite={false} />
     </mesh>
   )
+}
+
+function updateScreen(mat: THREE.ShaderMaterial | null, reveal: number, dim: number, time: number) {
+  if (!mat) return
+  // The transparent plane never writes depth. Skip only zero alpha, not the tail of a fade.
+  mat.visible = reveal !== 0
+  if (!mat.visible) return
+  mat.uniforms.uReveal.value = reveal
+  mat.uniforms.uDim.value = dim
+  mat.uniforms.uTime.value = time
 }
 
 // One project, driven by its DOM section (#work-<slug>): its screenshots stand on the ring one
@@ -59,6 +69,7 @@ function Screen({ mat, meshRef, width, bend, segments, dim = 1, back = false, ..
 // entering with the first card on the right and leaving with the last on the left. The card in
 // front also tints the room.
 function WorkScene({ work }: { work: Work }) {
+  // Drei's useTexture already calls gl.initTexture for every loaded screenshot.
   const textures = useTexture(
     work.images.map((i) => i.src),
     (loaded) =>
@@ -67,22 +78,7 @@ function WorkScene({ work }: { work: Work }) {
         t.anisotropy = 4
       }),
   )
-  const { viewport, gl } = useThree()
-  // upload the screenshots to the GPU while the page is idle, not on the frame a card first shows
-  // (that first-use upload was a 50-300 ms hitch as each project swung in)
-  useEffect(() => {
-    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200))
-    const cancel = window.cancelIdleCallback ?? window.clearTimeout
-    let i = 0
-    let id = 0
-    const next = () => {
-      if (i >= textures.length) return
-      gl.initTexture(textures[i++])
-      id = idle(next, { timeout: 2000 })
-    }
-    id = idle(next, { timeout: 2000 })
-    return () => cancel(id)
-  }, [gl, textures])
+  const viewport = useThree((state) => state.viewport)
   const outer = useRef<THREE.Group>(null)
   const ring = useRef<THREE.Group>(null)
   const mats = useRef<(THREE.ShaderMaterial | null)[]>([])
@@ -123,15 +119,8 @@ function WorkScene({ work }: { work: Work }) {
       const vis = 1 - smooth(step * 1.05, step * 1.7, a)
       if (vis > 0.001) anyVisible = true
       const dim = 1 - 0.4 * smooth(step * 0.1, step, a)
-      for (const m of [mats.current[i], backs.current[i]]) {
-        if (!m) continue
-        m.uniforms.uTexA.value = textures[i]
-        m.uniforms.uTexB.value = textures[i]
-        m.uniforms.uMix.value = 1
-        m.uniforms.uReveal.value = vis
-        m.uniforms.uDim.value = dim
-        m.uniforms.uTime.value = t
-      }
+      updateScreen(mats.current[i], vis, dim, t)
+      updateScreen(backs.current[i], vis, dim, t)
     }
     o.visible = anyVisible
 
@@ -153,10 +142,11 @@ function WorkScene({ work }: { work: Work }) {
   return (
     <group ref={outer} position={[0, 0, RING]} visible={false}>
       <group ref={ring}>
-        {textures.map((_, i) => (
+        {textures.map((texture, i) => (
           // each card stands on its own arm, i steps to the right of the first
           <group key={i} rotation-y={-i * step}>
             <Screen
+              texture={texture}
               mat={(m) => {
                 mats.current[i] = m
               }}
@@ -167,6 +157,7 @@ function WorkScene({ work }: { work: Work }) {
             />
             {/* backing plate just behind: the card's thickness as it turns */}
             <Screen
+              texture={texture}
               mat={(m) => {
                 backs.current[i] = m
               }}

@@ -8,10 +8,13 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#050505" />
-    <title>Ansh — Developer, designer & web3 builder</title>
-    <meta name="description" content="Ansh is a developer and designer from India. Explore four case studies in full-stack development, interface design and Web3." />
-    <meta property="og:title" content="Ansh — Developer, designer & web3 builder" />
-    <meta property="og:description" content="Full-stack development and interface design by Ansh. Browse selected projects, tools and contact details." />
+    <title>Ansh — Developer, designer &amp; Web3 builder</title>
+    <meta name="description" content="Ansh is a developer and designer from India. Explore AI agent projects on NEAR and Switch, prediction markets and USDC escrow on Arc." />
+    <meta property="og:title" content="Ansh — Developer, designer &amp; Web3 builder" />
+    <meta property="og:description" content="Ansh is a developer and designer from India. Explore AI agent projects on NEAR and Switch, prediction markets and USDC escrow on Arc." />
+    <meta name="author" content="Ansh" />
+    <meta property="og:site_name" content="Ansh" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://enougheffectbro.vercel.app/" />
     <meta property="og:image" content="https://enougheffectbro.vercel.app/og.jpg" />
@@ -22,35 +25,31 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@imalanxx" />
     <meta name="twitter:image" content="https://enougheffectbro.vercel.app/og.jpg" />
-    <!-- who this site is about, for search engines -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Ansh",
-        "url": "https://enougheffectbro.vercel.app/",
-        "image": "https://enougheffectbro.vercel.app/og.jpg",
-        "jobTitle": "Developer, designer & web3 builder",
-        "description": "18-year-old developer and designer from India building web3 products on Arc.",
-        "address": { "@type": "PostalAddress", "addressCountry": "IN" },
-        "email": "mailto:alanleader6267@gmail.com",
-        "sameAs": ["https://github.com/anshxft", "https://x.com/imalanxx"],
-        "knowsAbout": ["Web development", "UI design", "Web3", "Smart contracts", "Arc", "USDC"]
-      }
-    </script>
+    <meta name="twitter:image:alt" content="ANSH in glowing letters behind a glass Möbius loop, inside a dark dotted dome" />
+    <!-- scripts/seo.mjs fills the route-specific schema and fallback at build time. -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ansh"}</script>
+    <style>
+      #fallback { max-width: 44rem; margin: auto; padding: 3rem 1.5rem; line-height: 1.6; overflow-wrap: anywhere; }
+      #fallback h1 { font-size: 2.5rem; font-weight: bold; }
+      #fallback h2 { margin-top: 2rem; font-size: 1.5rem; font-weight: bold; }
+      #fallback :is(p, li) { margin-top: 1rem; }
+      #fallback ul { list-style: disc; padding-left: 1.25rem; }
+      #fallback a { text-decoration: underline; text-underline-offset: 0.2em; }
+    </style>
   </head>
   <body>
     <div id="root"></div>
     <noscript>
-      <main style="font-family: system-ui, sans-serif; background: #050505; color: #f2f2f2; min-height: 100vh; padding: 48px 24px; line-height: 1.6">
-        <h1 style="font-size: 48px; margin: 0 0 8px">Ansh</h1>
-        <p>Developer, designer &amp; web3 builder from India.</p>
-        <h2 style="margin-top: 32px">Work</h2>
-        <p><a style="color: #f2f2f2" href="https://arcpredict.xyz">PredictArc</a>: YES/NO prediction markets on Arc, settled in USDC.</p>
-        <p><a style="color: #f2f2f2" href="https://heldby.vercel.app">Heldby</a>: USDC escrow on Arc with an AI arbiter.</p>
-        <h2 style="margin-top: 32px">Contact</h2>
-        <p><a style="color: #f2f2f2" href="mailto:alanleader6267@gmail.com">alanleader6267@gmail.com</a> · <a style="color: #f2f2f2" href="https://github.com/anshxft">GitHub</a> · <a style="color: #f2f2f2" href="https://x.com/imalanxx">X</a></p>
-        <p style="color: #7a7a7a; margin-top: 32px">This site is interactive; turn on JavaScript for the full experience.</p>
+      <main id="fallback">
+        <h1>Ansh</h1>
+        <p>Developer, designer &amp; Web3 builder from India.</p>
+        <h2>Selected work</h2>
+        <p><a href="https://sooth-wine.vercel.app">Sooth</a>: an oracle on NEAR for AI agents.</p>
+        <p><a href="https://github.com/anshxft/sealroom">Sealroom</a>: blind code review in Switch.</p>
+        <p><a href="https://arcpredict.xyz">PredictArc</a>: prediction markets on Arc.</p>
+        <p><a href="https://heldby.vercel.app">Heldby</a>: USDC escrow on Arc.</p>
+        <h2>Contact</h2>
+        <p><a href="mailto:alanleader6267@gmail.com">alanleader6267@gmail.com</a> · <a href="https://github.com/anshxft">GitHub</a> · <a href="https://x.com/imalanxx">X</a></p>
       </main>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

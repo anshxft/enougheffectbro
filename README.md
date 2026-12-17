@@ -1,6 +1,6 @@
 # Ansh — portfolio
 
-Personal site of Ansh, a developer and designer from India. The homepage pairs a glass WebGL loop with a direct index of four case studies. Open Index to jump to a case study without moving the scroll position. Browsers without WebGL 2 use a static layout.
+Personal site of Ansh, a developer and designer from India. The homepage pairs its original glass WebGL loop and four project scenes with a filterable project directory and an experiments lab. Open Index to find a project without moving the scroll position. Browsers without WebGL 2 use the same directory in a static layout.
 
 Live: https://enougheffectbro.vercel.app
 
@@ -20,3 +20,8 @@ Debug flags on the home page: `?perf=1` (FPS panel), `?fx=0` (no post-processing
 `scripts/shot.mjs` and `scripts/fps.mjs` drive Edge over the DevTools protocol for WebGL screenshots and real-GPU FPS checks; `scripts/make-font.py` bakes the Archivo glyph used for the 3D "A".
 
 Fonts: Archivo, Geist and Geist Mono (SIL Open Font License).
+
+
+## Protecting the opening motion
+
+`node scripts/portfolio-regression.mjs` compares the signature motion sources and the opening/works layout against the previous navigation branch. The hero, 260vh interlude, project order, and gesture targets stay unchanged. Project rendering avoids work for zero-opacity cards; motion duration and easing are not changed.

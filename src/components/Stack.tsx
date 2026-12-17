@@ -47,19 +47,19 @@ export default function Stack() {
 
   return (
     <section ref={root} id="stack" aria-labelledby="stack-title" className="relative px-4 py-32 sm:px-8">
-      <p className="label mb-10">/ Stack</p>
+      <p className="label mb-10 text-fg/70!">/ Tools</p>
       <div className="mb-16 flex flex-wrap items-end justify-between gap-6">
         <h2 id="stack-title" className="st-title display text-[clamp(3rem,12vw,10rem)]">
           Stack
         </h2>
-        <p className="st-meta label text-fg/80!">{stack.length} tools I ship with</p>
+        <p className="st-meta label text-fg/80!">{stack.length} tools across my projects</p>
       </div>
 
       <div
         ref={grid}
         onPointerMove={move}
         onPointerLeave={leave}
-        className="grid grid-cols-2 gap-px border border-grid lg:grid-cols-4"
+        className="grid grid-cols-2 gap-px border border-grid md:grid-cols-4"
         style={{
           ['--mx' as string]: '-999px',
           ['--my' as string]: '-999px',
@@ -67,14 +67,14 @@ export default function Stack() {
         }}
       >
         {stack.map((t, i) => (
-          <article key={t.name} className="st-tile group relative flex aspect-square flex-col justify-between bg-bg/90 p-4 sm:p-6 lg:aspect-[5/4]">
-            <div className="label flex justify-between">
+          <article key={t.name} className="st-tile group relative flex min-w-0 flex-col justify-between gap-5 bg-bg/90 p-3 sm:p-5 lg:aspect-[5/4] lg:p-6">
+            <div className="label flex justify-between text-fg/65!">
               <span>{t.group}</span>
-              <span>{String(i + 1).padStart(2, '0')}</span>
+              <span aria-hidden>{String(i + 1).padStart(2, '0')}</span>
             </div>
 
             <div className="st-logo self-center">
-              <div className="size-11 text-fg/85 transition-[transform,color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-1.5 group-hover:scale-110 group-hover:text-fg sm:size-14">
+              <div className="size-11 text-fg/90 transition-[transform,color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-1.5 group-hover:scale-110 group-hover:text-fg sm:size-14">
                 {t.icon ? (
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-full">
                     <path d={t.icon.path} />
@@ -88,8 +88,8 @@ export default function Stack() {
             </div>
 
             <div className="st-text">
-              <h3 className="display text-[clamp(0.8rem,3.6vw,1.5rem)]">{t.name}</h3>
-              <p className="mt-1 min-h-[2lh] text-xs text-fg/50 sm:min-h-0 transition-colors duration-300 group-hover:text-fg/80 sm:text-sm">{t.note}</p>
+              <h3 className="display text-[clamp(0.75rem,3.65vw,1.5rem)] md:text-[clamp(0.8rem,1.72vw,1.5rem)]">{t.name}</h3>
+              <p className="mt-2 min-h-[2lh] text-[0.8125rem] text-fg/70 transition-colors duration-300 group-hover:text-fg/95 sm:text-sm">{t.note}</p>
             </div>
           </article>
         ))}

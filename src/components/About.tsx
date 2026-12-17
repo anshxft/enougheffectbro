@@ -7,6 +7,7 @@ import { site } from '../content'
 import { tick, whoosh } from '../lib/sound'
 import { setSceneCovered } from '../three/fx'
 import Scribble from './Scribble'
+import './About.css'
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP)
 
@@ -28,7 +29,8 @@ const NIGHT: Side = { ...DAY, stats: DAY.stats.map((s, i) => ({ ...s, label: sit
 // A number as odometer wheels: one 0–9 column per digit, rolled into place by the reveal.
 function Odometer({ value }: { value: number }) {
   return (
-    <span className="inline-flex overflow-hidden" aria-label={String(value)}>
+    <span className="inline-flex overflow-hidden align-top">
+      <span className="sr-only">{value}</span>
       {String(value)
         .split('')
         .map((d, i) => (
@@ -68,7 +70,7 @@ function Stage({ side, night }: { side: Side; night?: boolean }) {
       <h2
         id={night ? undefined : 'about-title'}
         aria-hidden={night}
-        className={`display relative text-[clamp(1.5rem,6.6vw,3rem)] leading-[1] sm:text-[clamp(1.5rem,6vw,6rem)] ${ink}`}
+        className={`ab-statement display relative leading-[1] ${ink}`}
         aria-label={night ? undefined : `${side.lead} ${side.highlight}`}
       >
         <span aria-hidden>
@@ -94,8 +96,8 @@ function Stage({ side, night }: { side: Side; night?: boolean }) {
         </span>
       </h2>
 
-      <div className={`relative grid items-end gap-8 lg:grid-cols-2 lg:gap-16 ${ink}`} aria-hidden={night}>
-        <dl className={`grid grid-cols-2 items-start gap-4 border-t pt-5 ${night ? 'border-fg/15' : 'border-bg/15'}`}>
+      <div className={`ab-detail relative grid items-end ${ink}`} aria-hidden={night}>
+        <dl className={`grid grid-cols-2 items-start gap-2 border-t pt-3 sm:pt-5 ${night ? 'border-fg/15' : 'border-bg/15'}`}>
           {side.stats.map((s) => (
             <div key={s.label} className="ab-stat flex flex-col-reverse">
               <dt className={`label mt-2 ${night ? 'text-fg/60!' : 'text-bg/60!'}`}>{s.label}</dt>
@@ -106,10 +108,10 @@ function Stage({ side, night }: { side: Side; night?: boolean }) {
           ))}
         </dl>
         <div>
-          <p className="ab-para text-base leading-relaxed sm:text-xl">{side.about}</p>
-          <ul className="ab-skills mt-6 flex flex-wrap gap-2">
+          <p className="ab-para max-w-[52ch]">{side.about}</p>
+          <ul className="ab-skills mt-4 grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
             {side.skills.map((s) => (
-              <li key={s} className={`ab-skill label rounded-full border px-4 py-2 ${night ? 'border-fg/25 text-fg!' : 'border-bg/25 text-bg!'}`}>
+              <li key={s} className={`ab-skill label rounded-full border py-1.5 ${night ? 'border-fg/25 text-fg!' : 'border-bg/25 text-bg!'}`}>
                 {s}
               </li>
             ))}
@@ -236,16 +238,17 @@ export default function About() {
 
   return (
     <section ref={root} id="about" aria-labelledby="about-title" className="relative h-[250vh]">
-      <div ref={stage} className="ab-stage sticky top-0 h-dvh overflow-hidden bg-fg">
+      <div ref={stage} className="ab-stage sticky top-0 overflow-hidden bg-fg">
         {/* the alter ego, faint scribbles spread behind the page */}
         <Scribble mode="day" />
-        <div className="ab-day absolute inset-0 flex flex-col justify-between gap-8 px-4 py-20 sm:px-8 sm:py-24">
+        <div className="ab-day ab-copy relative">
           <Stage side={DAY} />
         </div>
         {/* the night shift, only visible inside the lens */}
         <div
           ref={night}
-          className="ab-night pointer-events-none absolute inset-0 flex flex-col justify-between gap-8 px-4 py-20 sm:px-8 sm:py-24"
+          aria-hidden
+          className="ab-night ab-copy pointer-events-none absolute inset-0"
           // deep violet with the site's grid (an image tile: far cheaper to repaint than a gradient grid)
           style={{
             clipPath: 'circle(0px at -999px -999px)',
@@ -259,7 +262,7 @@ export default function About() {
           <Stage side={NIGHT} night />
         </div>
         <div ref={ring} aria-hidden className="pointer-events-none absolute top-0 left-0 size-0 rounded-full shadow-[0_0_0_1px_rgb(242_242_242/0.5),0_0_0_2px_rgb(5_5_5/0.25),inset_0_0_28px_rgb(190_150_255/0.22)]" />
-        <p className="label pointer-events-none absolute right-4 bottom-5 text-bg/50! sm:right-8">
+        <p className="label pointer-events-none absolute right-4 bottom-3 text-bg/70! sm:right-8">
           <span className="pointer-coarse:hidden">{site.night.hint} ↖</span>
           <span className="hidden pointer-coarse:inline">{site.night.hintTouch}</span>
         </p>

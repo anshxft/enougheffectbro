@@ -1,47 +1,61 @@
-// After `vite build`: per-page HTML for the case studies (so link previews on X, Discord, WhatsApp
-// show the right title, text and image; their crawlers don't run JavaScript), plus robots.txt and
-// sitemap.xml. Reads the work list straight from src/content.ts (Node strips the types).
-//   node scripts/seo.mjs        (runs automatically as npm "postbuild")
+// Static metadata and readable no-JavaScript pages for direct links to every case study.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { works } from '../src/content.ts'
+import { site, works } from '../src/content.ts'
+import { pageMeta, SITE } from '../src/lib/page-meta.ts'
 
-const SITE = 'https://enougheffectbro.vercel.app'
 const dist = new URL('../dist/', import.meta.url)
 const base = readFileSync(new URL('index.html', dist), 'utf8')
+const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
+const link = (url, label) => `<a href="${esc(url)}">${esc(label)}</a>`
 
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-const set = (html, re, value) => {
-  if (!re.test(html)) throw new Error(`seo: tag not found ${re}`)
-  return html.replace(re, value)
+function fallback(work) {
+  const body = work ? `
+    ${link('/', '← All work')}
+    <h1>${esc(work.title)}</h1>
+    <p>${esc(work.summary)}</p>
+    <p>${link(work.url, 'Visit ' + work.urlLabel)}</p>
+    <h2>Highlights</h2>
+    <ul>${work.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+    <h2>Stack</h2>
+    <p>${work.tech.map(esc).join(' · ')}</p>` : `
+    <h1>${esc(site.name)}</h1>
+    <p>Developer, designer &amp; Web3 builder from India.</p>
+    <h2>Selected work</h2>
+    ${works.map((w) => `<p>${link('/work/' + w.slug, w.title)}: ${esc(w.summary)}</p>`).join('\n    ')}`
+  return `${body}
+    <h2>Contact</h2>
+    <p>${link('mailto:' + site.email, site.email)} · ${site.socials.map((s) => link(s.href, s.label)).join(' · ')}</p>`
 }
 
-for (const w of works) {
-  const url = `${SITE}/work/${w.slug}`
-  const title = esc(`${w.title} — Ansh`)
-  const desc = esc(w.summary)
+const urls = []
+for (const work of [undefined, ...works]) {
+  const { title, url, tags, schema } = pageMeta(work)
+  urls.push(url)
   let html = base
-  html = set(html, /<title>[^<]*<\/title>/, `<title>${title}</title>`)
-  html = set(html, /(<meta name="description" content=")[^"]*/, `$1${desc}`)
-  html = set(html, /(<meta property="og:title" content=")[^"]*/, `$1${title}`)
-  html = set(html, /(<meta property="og:description" content=")[^"]*/, `$1${desc}`)
-  html = set(html, /(<meta property="og:type" content=")[^"]*/, '$1article')
-  html = set(html, /(<meta property="og:url" content=")[^"]*/, `$1${url}`)
-  html = set(html, /(<meta property="og:image" content=")[^"]*/, `$1${SITE}/og-${w.slug}.jpg`)
-  html = set(html, /(<meta property="og:image:alt" content=")[^"]*/, `$1${esc(w.hero.alt)}`)
-  html = set(html, /(<meta name="twitter:image" content=")[^"]*/, `$1${SITE}/og-${w.slug}.jpg`)
-  html = set(html, /(<link rel="canonical" href=")[^"]*/, `$1${url}`)
-  const dir = new URL(`work/${w.slug}/`, dist)
+  function set(re, value) {
+    if (!re.test(html)) throw new Error(`seo: tag not found ${re}`)
+    html = html.replace(re, () => value)
+  }
+  set(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+  set(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`)
+  for (const [name, value] of Object.entries(tags)) {
+    const attr = name.startsWith('og:') ? 'property' : 'name'
+    set(new RegExp(`<meta ${attr}="${name}"[^>]*>`), `<meta ${attr}="${name}" content="${esc(value)}" />`)
+  }
+  const json = JSON.stringify(schema).replaceAll('<', '\\u003c')
+  set(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${json}</script>`)
+  set(/<main id="fallback">[\s\S]*?<\/main>/, `<main id="fallback">${fallback(work)}</main>`)
+  const dir = work ? new URL(`work/${work.slug}/`, dist) : dist
   mkdirSync(dir, { recursive: true })
   writeFileSync(new URL('index.html', dir), html)
 }
 
-const pages = ['/', ...works.map((w) => `/work/${w.slug}`)]
-const today = new Date().toISOString().slice(0, 10)
+// Rebuilding is not a content change: don't report today's date as lastmod.
 writeFileSync(
   new URL('sitemap.xml', dist),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
-    .map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod></url>`)
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+    .map((url) => `  <url><loc>${url}</loc></url>`)
     .join('\n')}\n</urlset>\n`,
 )
 writeFileSync(new URL('robots.txt', dist), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
-console.log(`seo: ${works.length} case-study pages, sitemap (${pages.length} urls), robots.txt`)
+console.log(`seo: ${works.length} case-study pages, sitemap (${urls.length} urls), robots.txt`)

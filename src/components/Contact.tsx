@@ -88,7 +88,14 @@ function FooterLogo() {
 // Finale: the prism comes back (src/three/Scene.tsx watches #contact), "Let's talk" rises letter by letter.
 export default function Contact({ simple }: { simple: boolean }) {
   const root = useRef<HTMLElement>(null)
-  const [copied, setCopied] = useState(false)
+  const address = useRef<HTMLAnchorElement>(null)
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'manual'>('idle')
+
+  useEffect(() => {
+    if (copyStatus !== 'copied') return
+    const timer = window.setTimeout(() => setCopyStatus('idle'), 2000)
+    return () => window.clearTimeout(timer)
+  }, [copyStatus])
 
   useGSAP(
     () => {
@@ -109,10 +116,11 @@ export default function Contact({ simple }: { simple: boolean }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(site.email)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1600)
+      setCopyStatus('copied')
     } catch {
-      window.location.href = `mailto:${site.email}`
+      // Clipboard access may be blocked in an embedded browser. Don't open a mail app instead.
+      if (address.current) window.getSelection()?.selectAllChildren(address.current)
+      setCopyStatus('manual')
     }
   }
 
@@ -120,18 +128,18 @@ export default function Contact({ simple }: { simple: boolean }) {
     <section ref={root} id="contact" aria-labelledby="contact-title" className="relative flex min-h-svh flex-col justify-between px-4 pt-32 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] sm:px-8">
       <div>
         <p className="label mb-10">/ Contact</p>
-        <p className="ct-in max-w-xl text-xl text-fg/70 sm:text-2xl">Building something on-chain, or hiring?</p>
+        <p className="ct-in max-w-xl text-xl text-balance text-fg/85 sm:text-2xl">Building something on-chain, or hiring?</p>
         <LocalTime />
       </div>
 
-      <div className="mt-16">
+      <div className="mt-12 sm:mt-16">
         <h2 id="contact-title">
-          <a href={`mailto:${site.email}`} className="group relative inline-flex items-start gap-[0.12em] pb-[0.08em]">
-            <span className="ct-title display text-[clamp(3rem,11vw,10rem)]">Let&apos;s talk</span>
+          <a href={`mailto:${site.email}`} aria-label={`Let's talk: email ${site.name}`} className="group relative inline-flex items-start gap-[0.12em] pb-[0.08em]">
+            <span className="ct-title display text-[clamp(2rem,11vw,10rem)]">Let&apos;s talk</span>
             <svg
               viewBox="0 0 24 24"
               aria-hidden
-              className="mt-[0.1em] size-[clamp(2rem,7vw,6.5rem)] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-[0.12em] group-hover:-translate-y-[0.12em]"
+              className="mt-[0.1em] size-[clamp(1.5rem,7vw,6.5rem)] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-[0.12em] group-hover:-translate-y-[0.12em]"
             >
               <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" strokeWidth="2.25" />
             </svg>
@@ -142,23 +150,27 @@ export default function Contact({ simple }: { simple: boolean }) {
             />
           </a>
         </h2>
-        <div className="mt-10 flex flex-wrap items-center gap-4 max-sm:-mx-2 max-sm:rounded-2xl max-sm:bg-bg/85 max-sm:p-3">
-          <a href={`mailto:${site.email}`} className="ct-in mr-2 inline-flex min-h-11 items-center font-mono text-sm text-fg/70 max-sm:basis-full max-sm:text-fg/90 transition-colors hover:text-fg sm:text-base">
+        <div className="mt-6 flex flex-wrap items-center gap-2 max-sm:-mx-2 max-sm:rounded-2xl max-sm:bg-bg/85 max-sm:p-2 sm:mt-10 lg:gap-4">
+          <a ref={address} href={`mailto:${site.email}`} className="ct-in mr-2 inline-flex min-h-11 items-center font-mono text-base wrap-anywhere text-fg/90 underline decoration-fg/40 underline-offset-4 transition-colors hover:text-fg hover:decoration-fg max-sm:basis-full">
             {site.email}
           </a>
           <Magnetic>
-            <button type="button" onClick={copy} className="ct-in label inline-flex min-h-11 items-center rounded-full bg-fg px-6 text-bg! transition-colors hover:bg-fg/80" aria-live="polite">
-              {copied ? 'Copied ✓' : 'Copy email'}
+            <button type="button" onClick={copy} className="ct-in label inline-flex min-h-11 items-center rounded-full min-w-26 justify-center bg-fg px-3 text-bg! transition-colors hover:bg-fg/80 sm:min-w-32 sm:px-6">
+              {copyStatus === 'copied' ? 'Copied ✓' : 'Copy email'}
             </button>
           </Magnetic>
           {site.socials.map((s) => (
             <Magnetic key={s.label}>
-              <a href={s.href} target="_blank" rel="noreferrer" className="ct-in label inline-flex min-h-11 items-center rounded-full border border-grid px-6 text-fg! transition-colors hover:border-fg">
-                {s.label} ↗
+              <a href={s.href} target="_blank" rel="noreferrer" className="ct-in label inline-flex min-h-11 items-center rounded-full border border-fg/40 px-3 text-fg! transition-colors hover:border-fg sm:px-6">
+                {s.label}<span aria-hidden className="ml-2">↗</span>
               </a>
             </Magnetic>
           ))}
         </div>
+        <p role="status" className={copyStatus === 'manual' ? 'mt-3 text-sm' : 'sr-only'}>
+          {copyStatus === 'copied' && 'Email address copied.'}
+          {copyStatus === 'manual' && 'Copy blocked. Select the email address above and choose Copy.'}
+        </p>
       </div>
 
       <div className="mt-16">
