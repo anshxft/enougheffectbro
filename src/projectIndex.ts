@@ -1,6 +1,6 @@
 // Index-only copy and worked examples. The four case studies in content.ts also
 // drive the scroll choreography; prototypes deliberately stay out of that array.
-export const filters = ['All', 'AI agents', 'Onchain', 'Lab'] as const
+export const filters = ['All', 'AI agents', 'Onchain', 'Games', 'Lab'] as const
 export type Filter = typeof filters[number]
 
 export const notes: Record<string, { line: string; topics: Filter[] }> = {
@@ -19,6 +19,10 @@ export const notes: Record<string, { line: string; topics: Filter[] }> = {
   heldby: {
     line: 'An AI referee checks freelance work against the brief before releasing USDC.',
     topics: ['AI agents', 'Onchain'],
+  },
+  'cipher-gulch': {
+    line: 'A multiplayer western with secrets that stay encrypted on Sepolia.',
+    topics: ['Games', 'Onchain'],
   },
 }
 

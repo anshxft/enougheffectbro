@@ -1,6 +1,6 @@
 # Ansh — portfolio
 
-Personal site of Ansh, a developer and designer from India. The homepage pairs its original glass WebGL loop and four project scenes with a filterable project directory and an experiments lab. Open Index to find a project without moving the scroll position. Browsers without WebGL 2 use the same directory in a static layout.
+Personal site of Ansh, a developer and designer from India. The homepage pairs its original glass WebGL loop and five project scenes with a filterable project directory and an experiments lab. Open Index to find a project without moving the scroll position. Browsers without WebGL 2 use the same directory in a static layout.
 
 Live: https://enougheffectbro.vercel.app
 

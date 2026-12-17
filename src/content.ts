@@ -176,6 +176,30 @@ export const works: Work[] = [
       { src: '/works/heldby-3.webp', alt: 'Heldby feature list: funds held by code, AI verification, milestone payments' },
     ],
   },
+  {
+    slug: 'cipher-gulch',
+    title: 'Cipher Gulch',
+    year: '2026',
+    url: 'https://dust-deathmatch.vercel.app',
+    urlLabel: 'dust-deathmatch.vercel.app',
+    tags: ['Game', '3D', 'Zama FHEVM'],
+    summary: 'A multiplayer 3D western built for Zama Season 5, with encrypted loot, hidden bounties and a sealed-price market on Sepolia.',
+    highlights: [
+      'Playable in a browser, with a multiplayer lobby and two distinct western towns.',
+      'Zama FHEVM keeps loot rolls, bounty targets and market prices hidden until the game needs to reveal a result.',
+      'A Sepolia testnet build for the Zama Developer Program’s Confidential Gaming season.',
+    ],
+    tech: ['TypeScript', 'React', 'Three.js', 'Solidity', 'Zama FHEVM', 'Ethereum Sepolia'],
+    hero: {
+      image: '/works/cipher-gulch-hero.webp',
+      alt: 'Cipher Gulch title card over the snow-covered main street of Silver Creek',
+    },
+    images: [
+      { src: '/works/cipher-gulch-1.webp', alt: 'Cipher Gulch title card over the snowy western town of Silver Creek' },
+      { src: '/works/cipher-gulch-2.webp', alt: 'The Cipher Gulch lobby with Silver Creek and Dust Gulch map choices' },
+      { src: '/works/cipher-gulch-3.webp', alt: 'An in-game view across the rooftops of Silver Creek' },
+    ],
+  },
 ]
 
 export const services = [
