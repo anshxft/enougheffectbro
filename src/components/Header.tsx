@@ -91,9 +91,11 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
 export default function Header() {
   const [open, setOpen] = useState(false)
   const index = useRef<HTMLDialogElement>(null)
+  const indexButton = useRef<HTMLButtonElement>(null)
   const closeIndex = () => {
     index.current?.close()
     lockScroll(false)
+    indexButton.current?.focus({ preventScroll: true })
   }
   const button = useRef<HTMLButtonElement>(null)
   const close = useCallback(() => {
@@ -117,6 +119,8 @@ export default function Header() {
             type="button"
             aria-haspopup="dialog"
             aria-label="Project index"
+            ref={indexButton}
+            aria-controls="project-index-dialog"
             className="label inline-flex min-h-11 items-center gap-2 px-1 text-fg! hover:opacity-70 max-[370px]:min-w-11 max-[370px]:justify-center"
             onClick={() => {
               index.current?.showModal()
@@ -148,12 +152,16 @@ export default function Header() {
       </header>
       <dialog
         ref={index}
+        id="project-index-dialog"
         aria-label="Project index"
         data-lenis-prevent
         onCancel={closeIndex}
         className="fixed inset-0 m-auto h-dvh max-h-none w-full max-w-none overscroll-contain bg-fg text-bg backdrop:bg-bg"
       >
-        <button type="button" onClick={closeIndex} className="label absolute top-4 right-4 z-10 min-h-11 rounded-full border border-bg/40 px-5 text-bg! outline-bg! sm:right-8">Close ×</button>
+        <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-bg/15 bg-fg px-4 pt-[calc(0.6rem+env(safe-area-inset-top,0px))] pb-2.5 sm:px-8">
+          <p className="label text-bg/65!">/ Project index</p>
+          <button type="button" onClick={closeIndex} className="label min-h-11 rounded-full border border-bg/40 px-5 text-bg! outline-bg! hover:border-bg">Close <span aria-hidden="true">×</span></button>
+        </div>
         <WorkIndex onClose={closeIndex} />
       </dialog>
       {open && <MobileMenu onClose={close} />}

@@ -9,6 +9,7 @@ import './index.css'
 import Cursor from './components/Cursor'
 import { PageTransitionProvider } from './components/PageTransition'
 import { SoundPrompt } from './components/Sound'
+import RouteFocus from './components/RouteFocus'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import WorkPage from './pages/Work'
@@ -26,6 +27,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/work/:slug" element={<WorkPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <RouteFocus />
         <SoundPrompt />
         {/* cookieless page-view counts (Vercel Web Analytics) */}
         <Analytics />

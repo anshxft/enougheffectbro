@@ -19,7 +19,7 @@ function fallback(work) {
     <h2>Stack</h2>
     <p>${work.tech.map(esc).join(' · ')}</p>` : `
     <h1>${esc(site.name)}</h1>
-    <p>Developer, designer &amp; Web3 builder from India.</p>
+    <p>${esc(site.tagline)}</p>
     <h2>Selected work</h2>
     ${works.map((w) => `<p>${link('/work/' + w.slug, w.title)}: ${esc(w.summary)}</p>`).join('\n    ')}`
   return `${body}

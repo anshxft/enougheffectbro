@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { works } from '../content'
+import { projectThumbnails } from '../lib/work-media'
 import { filters, lab, notes, type Experiment, type Filter } from '../projectIndex'
 import { TLink } from './PageTransition'
 
@@ -74,7 +75,7 @@ export default function WorkIndex({ id = 'works', onClose }: { id?: string; onCl
   }, [onClose])
 
   return (
-    <section ref={section} id={onClose ? undefined : id} aria-label="Selected work" className="relative bg-fg px-4 pt-24 pb-16 text-bg sm:px-8 sm:pb-24">
+    <section ref={section} id={onClose ? undefined : id} aria-label="Selected work" className={`relative bg-fg px-4 pb-16 text-bg sm:px-8 sm:pb-24 ${onClose ? 'pt-6' : 'pt-24'}`}>
       <h2 className="display text-[clamp(1.65rem,6vw,6rem)]">Selected work</h2>
       <div className="mt-5 mb-3 flex flex-wrap items-center justify-between gap-x-5">
         <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-x-5 sm:gap-x-8">
@@ -94,7 +95,7 @@ export default function WorkIndex({ id = 'works', onClose }: { id?: string; onCl
           <li key={work.slug} className="grid items-center gap-x-6 border-t border-bg/25 py-3 sm:grid-cols-[1fr_auto] lg:gap-x-12">
             <TLink onClick={onClose} to={'/work/' + work.slug} className="group flex min-w-0 items-center gap-4 py-1 outline-bg! sm:gap-6">
               <span className="aspect-video w-[22vw] max-w-44 shrink-0 overflow-hidden rounded-sm bg-bg/10">
-                <img src={work.hero.image} alt="" loading="lazy" className="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
+                <img src={projectThumbnails[work.slug] ?? work.hero.image} alt="" width={384} height={216} loading="lazy" decoding="async" className="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
               </span>
               <span className="flex min-w-0 flex-1 flex-col gap-1 lg:flex-row lg:items-center lg:gap-6">
                 <span className="text-[clamp(1.4rem,3.5vw,3.75rem)] leading-tight font-medium tracking-[-0.055em] lg:w-[20vw] lg:shrink-0">{work.title}</span>

@@ -8,7 +8,7 @@ export const SITE = 'https://enougheffectbro.vercel.app'
 export function pageMeta(work?: Work) {
   const url = work ? `${SITE}/work/${work.slug}` : `${SITE}/`
   const title = work ? `${work.title} — ${site.name}` : `${site.name} — Developer, designer & Web3 builder`
-  const description = work?.summary ?? 'Ansh is a developer and designer from India. Explore AI agent projects on NEAR and Switch, prediction markets and USDC escrow on Arc.'
+  const description = work?.summary ?? site.tagline
   const image = `${SITE}/og${work ? '-' + work.slug : ''}.jpg`
   const alt = work?.hero.alt ?? 'ANSH in glowing letters behind a glass Möbius loop, inside a dark dotted dome'
   const person = {

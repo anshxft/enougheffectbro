@@ -5,6 +5,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import { useGSAP } from '@gsap/react'
 import Header from '../components/Header'
+import CaseFilm from '../components/CaseFilm'
+import { imageDimensions } from '../lib/work-media'
 import NotFound from './NotFound'
 import { TLink } from '../components/PageTransition'
 import { works } from '../content'
@@ -94,22 +96,12 @@ function WorkView({ slug }: { slug?: string }) {
         </div>
 
         {/* product shot on pure black, screen-blended so it floats on the page grid instead of sitting in a box.
-            The blend sits on the figure: its scroll clip-path makes it the group that meets the page. */}
-        <figure className="wk-shot mt-20 mix-blend-screen">
+            The blend sits on the clipped media, leaving the playback control legible. */}
+        <figure className="relative mt-20">
           {work.hero.film && !still ? (
-            <video
-              src={work.hero.film}
-              poster={work.hero.poster}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-label={work.hero.alt}
-              className="block aspect-video w-full object-cover"
-            />
+            <CaseFilm film={work.hero.film} poster={work.hero.poster} still={work.hero.image} label={work.hero.alt} />
           ) : (
-            <img src={work.hero.image} alt={work.hero.alt} fetchPriority="high" width={work.hero.film ? 1024 : 1280} height={work.hero.film ? 637 : 800} className="block w-full" />
+            <div className="wk-shot overflow-hidden mix-blend-screen"><img src={work.hero.image} alt={work.hero.alt} fetchPriority="high" {...imageDimensions(work.hero.image)} className="block w-full" /></div>
           )}
         </figure>
 
@@ -140,8 +132,8 @@ function WorkView({ slug }: { slug?: string }) {
         </section>
 
         {work.devices && (
-          <figure className="wk-shot mt-24 mix-blend-screen">
-            <img src={work.devices.src} alt={work.devices.alt} width={1024} height={637} loading="lazy" className="mx-auto block w-full max-w-5xl" />
+          <figure className="wk-shot mt-24 overflow-hidden mix-blend-screen">
+            <img src={work.devices.src} alt={work.devices.alt} {...imageDimensions(work.devices.src)} decoding="async" loading="lazy" className="mx-auto block w-full max-w-5xl" />
           </figure>
         )}
 
@@ -149,7 +141,7 @@ function WorkView({ slug }: { slug?: string }) {
           {work.images.map((img) => (
             <figure key={img.src}>
               <div className="wk-shot overflow-hidden rounded-2xl border border-grid">
-                <img src={img.src} alt="" width={1280} height={800} loading="lazy" className="block w-full" />
+                <img src={img.src} alt="" {...imageDimensions(img.src)} decoding="async" loading="lazy" className="block w-full" />
               </div>
               <figcaption className="label mt-3 bg-bg">{img.alt}</figcaption>
             </figure>
